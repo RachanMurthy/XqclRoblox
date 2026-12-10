@@ -1,0 +1,92 @@
+name: ci
+
+# Runs on pull requests and on pushes to main. Never pull_request_target: fork code must never
+# run with write access or secrets.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Kit structure and writing rules
+        run: python3 -I scripts/validate_kit.py
+
+  risky-content:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan changed files for content a maintainer must review
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REVIEWED: ${{ contains(github.event.pull_request.labels.*.name, 'security-reviewed') }}
+        run: |
+          # Use the scanner from the base branch, so a pull request cannot weaken the scanner
+          # that checks it. The first pull request that adds the scanner uses its own copy.
+          scanner="$RUNNER_TEMP/scan_risky.py"
+          if ! git show "$BASE_SHA:scripts/scan_risky.py" > "$scanner" 2>/dev/null; then
+            cp scripts/scan_risky.py "$scanner"
+          fi
+          mapfile -d '' files < <(git diff --name-only -z --diff-filter=ACMR "$BASE_SHA...$HEAD_SHA")
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No added or changed files to scan."
+            exit 0
+          fi
+          if python3 -I "$scanner" --root . "${files[@]}"; then
+            exit 0
+          fi
+          if [ "$REVIEWED" = "true" ]; then
+            echo "::notice::Findings above were accepted: this pull request carries the security-reviewed label."
+            exit 0
+          fi
+          echo "::error::Risky content found. A maintainer must read every finding above and add the security-reviewed label before this check can pass."
+          exit 1
+
+  markdownlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: DavidAnson/markdownlint-cli2-action@v25 # pin to SHA before enabling sha_pinning_required
+        with:
+          globs: |
+            **/*.md
+            !CODE_OF_CONDUCT.md
+
+  link-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2 # pin to SHA before enabling sha_pinning_required
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --exclude '^https://github\.com/RachanMurthy/XqclRoblox/(security/advisories/new|issues/new)'
+            './**/*.md'
+          fail: true

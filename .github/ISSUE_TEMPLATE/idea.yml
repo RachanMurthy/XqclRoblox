@@ -1,0 +1,50 @@
+name: New skill or improvement
+description: Suggest a new skill or agent, or a better way for an existing one to work
+title: "[idea] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Describe the problem first; the best solution often becomes clear
+        once the problem is.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - New skill
+        - New agent
+        - Improve an existing skill or agent
+        - Templates or notes
+        - Install, update or removal
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: What goes wrong or takes too long today, for the game owner or for the AI.
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When should the AI use it?
+      description: The situations or phrases that should trigger it.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to official Roblox or Claude Code documentation that back up the facts involved.
+  - type: dropdown
+    id: willing
+    attributes:
+      label: Would you like to write it?
+      options:
+        - "Yes"
+        - "Maybe, with some help"
+        - "No"
+    validations:
+      required: true

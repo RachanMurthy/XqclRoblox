@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help
+    url: https://github.com/RachanMurthy/XqclRoblox/discussions
+    about: Ask questions in Discussions, not in issues.
+  - name: Security problem
+    url: https://github.com/RachanMurthy/XqclRoblox/security/advisories/new
+    about: Report privately. Never in a public issue.

@@ -1,0 +1,51 @@
+name: Bug report
+description: A skill, agent, template or install step did the wrong thing
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security problems (hidden instructions, unsafe commands, data being
+        sent somewhere) go to private reporting, not here: see SECURITY.md.
+  - type: input
+    id: component
+    attributes:
+      label: Which skill, agent or file?
+      placeholder: skills/new-request
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kit version or commit
+      description: The release tag you installed, or the commit if you installed from main.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you ask the AI to do?
+      description: The message you sent, or the steps to make it happen again.
+  - type: textarea
+    id: transcript
+    attributes:
+      label: Relevant AI output
+      description: Paste the part of the session that went wrong. Remove keys, tokens and personal details first.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This is not a security problem (those go to private reporting).
+          required: true
+        - label: I removed secrets and personal details from what I pasted.
+          required: true

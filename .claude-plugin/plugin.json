@@ -1,0 +1,8 @@
+{
+  "name": "xqcl-kit",
+  "displayName": "XqclRoblox Kit",
+  "description": "Skills, helpers and rules for building a Roblox game with Claude Code",
+  "author": { "name": "XqclRoblox maintainers" },
+  "repository": "https://github.com/RachanMurthy/XqclRoblox",
+  "license": "Apache-2.0"
+}

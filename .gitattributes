@@ -1,0 +1,14 @@
+# Keep line endings identical for every contributor so diffs show only real changes.
+* text=auto eol=lf
+*.ps1  text eol=crlf
+*.psm1 text eol=crlf
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.sh   text eol=lf
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.ico  binary
+*.zip  binary
+*.rbxm binary
+*.rbxl binary

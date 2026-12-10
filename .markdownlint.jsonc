@@ -1,0 +1,12 @@
+// markdownlint settings for this repository (used by markdownlint-cli2 in CI).
+{
+  "default": true,
+  // Line length: prose is wrapped by hand or not at all; both are fine.
+  "MD013": false,
+  // Inline HTML: the README uses it for artwork, and templates carry marker comments.
+  "MD033": false,
+  // Repeated headings are fine when they are not siblings (CHANGELOG has "Added" per version).
+  "MD024": { "siblings_only": true },
+  // SKILL.md and agent files start with frontmatter, and some files open with text, not a heading.
+  "MD041": false
+}
