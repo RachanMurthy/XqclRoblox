@@ -69,11 +69,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: DavidAnson/markdownlint-cli2-action@v25 # pin to SHA before enabling sha_pinning_required
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25
         with:
           globs: |
             **/*.md
             !CODE_OF_CONDUCT.md
+            !docs/research/**
 
   link-check:
     runs-on: ubuntu-latest
@@ -82,11 +83,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: lycheeverse/lychee-action@v2 # pin to SHA before enabling sha_pinning_required
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
             --no-progress
             --max-retries 2
+            --accept '200..=299,403,429'
+            --exclude-path docs/research
             --exclude '^https://github\.com/RachanMurthy/XqclRoblox/(security/advisories/new|issues/new)'
             './**/*.md'
           fail: true

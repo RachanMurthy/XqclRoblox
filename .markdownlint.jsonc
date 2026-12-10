@@ -8,5 +8,17 @@
   // Repeated headings are fine when they are not siblings (CHANGELOG has "Added" per version).
   "MD024": { "siblings_only": true },
   // SKILL.md and agent files start with frontmatter, and some files open with text, not a heading.
-  "MD041": false
+  "MD041": false,
+  // Layout-only rules. Skills and rules are compact instructions for an AI reader; blank lines,
+  // list numbering, bare URLs, table padding and tabs inside Luau code samples do not affect them.
+  "MD010": false,
+  "MD022": false,
+  "MD029": false,
+  "MD031": false,
+  "MD032": false,
+  "MD034": false,
+  "MD036": false,
+  "MD040": false,
+  "MD058": false,
+  "MD060": false
 }
