@@ -1,6 +1,6 @@
 ---
 name: check-github
-description: Updates the XqclRoblox kit from GitHub. Use when the owner says "check github", "check GitHub for updates", "check the repo", "update the kit", "is there a new version of the kit" or similar. Updates the kit plugin (or re-downloads the zip copy), updates the optional savvy-flow and savvy-progress companions when present, then syncs the project's CLAUDE.md block and rules with the new version using the manifest and hash checks, so files changed in the project are merged rather than overwritten. Never changes the owner's notes or game code. Ends with a plain one-line report and how to load the new version.
+description: Updates the Roblox Kit from GitHub. Use when the owner says "check github", "check GitHub for updates", "check the repo", "update the kit", "is there a new version of the kit" or similar. Updates the kit plugin (or re-downloads the zip copy), updates the optional savvy-flow and savvy-progress companions when present, then syncs the project's CLAUDE.md block and rules with the new version using the manifest and hash checks, so files changed in the project are merged rather than overwritten. Never changes the owner's notes or game code. Ends with a plain one-line report and how to load the new version.
 ---
 
 # Check GitHub for kit updates
@@ -12,8 +12,8 @@ project. The owner should hear one short result, not the steps.
 - Sync rules (templates source, hashes, manifest, merging local changes): the setup-kit skill's
   `template-sync.md`, at `${CLAUDE_SKILL_DIR}/../setup-kit/template-sync.md`. Read sections 1, 3, 4
   and 6 before step 4.
-- Notes read: `.claude/xqcl-kit/manifest.json`. Notes written: the manifest, the CLAUDE.md block,
-  `.claude/rules/xqcl-kit/*.md`, missing notes only. The owner's existing notes and the game code
+- Notes read: `.claude/roblox-kit/manifest.json`. Notes written: the manifest, the CLAUDE.md block,
+  `.claude/rules/roblox-kit/*.md`, missing notes only. The owner's existing notes and the game code
   are never changed by an update.
 - Tell the owner in one line what you are doing ("Checking for kit updates...") and then work
   quietly. Run each command exactly as shown; if Claude Code asks the owner to approve a command,
@@ -29,23 +29,23 @@ Checklist:
 ```
 
 ## 1. Read the manifest
-Read `.claude/xqcl-kit/manifest.json`. If it is missing, the kit was never fully set up here: tell
-the owner in one line and use the skill `xqcl-kit:setup-kit` instead. Note `route` and `kitCommit`.
+Read `.claude/roblox-kit/manifest.json`. If it is missing, the kit was never fully set up here: tell
+the owner in one line and use the skill `roblox-kit:setup-kit` instead. Note `route` and `kitCommit`.
 
 ## 2. Update the kit
 
 Plugin route (`"route": "plugin"`):
-1. Note the current version: run `claude plugin list` and find `xqcl-kit@xqcl`.
+1. Note the current version: run `claude plugin list` and find `roblox-kit@roblox-kit`.
 2. Run:
    ```
-   claude plugin marketplace update xqcl
-   claude plugin update xqcl-kit@xqcl
+   claude plugin marketplace update roblox-kit
+   claude plugin update roblox-kit@roblox-kit
    ```
    If the second command says the plugin is not installed, run it again with `--scope project` at
    the end (the kit is installed for this project only).
 3. Read the new commit:
-   PowerShell `git -C "$env:USERPROFILE/.claude/plugins/marketplaces/xqcl" rev-parse --short=12 HEAD`,
-   Mac or Git Bash `git -C ~/.claude/plugins/marketplaces/xqcl rev-parse --short=12 HEAD`.
+   PowerShell `git -C "$env:USERPROFILE/.claude/plugins/marketplaces/roblox-kit" rev-parse --short=12 HEAD`,
+   Mac or Git Bash `git -C ~/.claude/plugins/marketplaces/roblox-kit rev-parse --short=12 HEAD`.
    If that fails, run `claude plugin list` again and take the new version.
 4. If the commit equals the manifest's `kitCommit`, the plugin was already current. Still run step 4
    (Sync): automatic plugin updates refresh the kit's skills but not the files in the project, so
@@ -67,14 +67,14 @@ Zip route (`"route": "zip"`):
    ```
    GitHub allows about 60 of these requests per hour per network; one per update is fine.
 2. If it equals `kitCommit`, the kit is current: go to step 4 with TEMPLATES at
-   `.claude/skills/xqcl-kit/templates`.
+   `.claude/skills/roblox-kit/templates`.
 3. Otherwise download and unpack the new version exactly as in the kit's `INSTALL.md`
    "Install: zip route" steps 1-2, then replace the kit's own folder. The folder
-   `.claude/skills/xqcl-kit/` belongs to the kit, so it is replaced as a whole.
+   `.claude/skills/roblox-kit/` belongs to the kit, so it is replaced as a whole.
    PowerShell:
    ```powershell
-   $src = "$env:TEMP/xqcl/XqclRoblox-main"
-   $dst = ".claude/skills/xqcl-kit"
+   $src = "$env:TEMP/roblox-kit/XqclRoblox-main"
+   $dst = ".claude/skills/roblox-kit"
    Remove-Item -LiteralPath $dst -Recurse
    New-Item -ItemType Directory -Force "$dst/.claude-plugin" | Out-Null
    Copy-Item -LiteralPath "$src/.claude-plugin/plugin.json" -Destination "$dst/.claude-plugin/"
@@ -82,8 +82,8 @@ Zip route (`"route": "zip"`):
    ```
    Mac or Git Bash:
    ```bash
-   src=/tmp/xqcl/XqclRoblox-main
-   dst=.claude/skills/xqcl-kit
+   src=/tmp/roblox-kit/XqclRoblox-main
+   dst=.claude/skills/roblox-kit
    rm -r "$dst"
    mkdir -p "$dst/.claude-plugin"
    cp "$src/.claude-plugin/plugin.json" "$dst/.claude-plugin/"
@@ -121,4 +121,4 @@ One short message in the owner-communication shape:
   each, with what it means for him.
 
 Next: continue with what the owner was doing; for his next request use the skill
-`xqcl-kit:new-request`.
+`roblox-kit:new-request`.

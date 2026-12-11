@@ -24,7 +24,7 @@ himself, then let him decide.
 
 ### 1. Run the checks
 
-Run the project's checks as defined in `xqcl-kit:roblox-setup`, on the changed code. Read that
+Run the project's checks as defined in `roblox-kit:roblox-setup`, on the changed code. Read that
 skill for the exact commands; do not guess them. Keep the command and its result as evidence.
 
 If a check fails, fix it (or send it back through `build-feature` for anything more than a small
@@ -33,7 +33,7 @@ again is a moment for `lessons`.
 
 ### 2. Playtest
 
-Run the agent `xqcl-kit:playtester` with:
+Run the agent `roblox-kit:playtester` with:
 
 - the brief and its "Done means" list,
 - concrete things to try, in player terms ("walk to the stall, press E, buy the speed boost with
@@ -47,7 +47,7 @@ things the owner should try by hand. Errors in its report go back to `build-feat
 ### 3. Look at it (visible changes only)
 
 If players will see something new or different (a screen, lighting, a model, effects), run the
-agent `xqcl-kit:visual-reviewer` with the brief and what changed. It applies the visual checklist
+agent `roblox-kit:visual-reviewer` with the brief and what changed. It applies the visual checklist
 and uses screenshots when the Studio connection allows. Fix blocking findings before showing.
 
 ### 4. Decide what you can claim

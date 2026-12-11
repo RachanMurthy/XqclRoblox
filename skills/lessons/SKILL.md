@@ -14,7 +14,7 @@ rather than piled up.
 
 - `docs/notes/lessons.md`: before adding, to merge with an existing lesson.
 - `.claude/rules/game-rules.md` and any other project-owned rule files in `.claude/rules/`
-  outside `.claude/rules/xqcl-kit/`: before promoting, to merge or correct.
+  outside `.claude/rules/roblox-kit/`: before promoting, to merge or correct.
 - The project's own `CLAUDE.md` text outside the kit's marker block.
 - `docs/notes/preferences.md` and `docs/notes/decisions.md`: to find contradictions.
 - `docs/notes/kit-feedback.md`: feedback waiting to be offered.
@@ -28,8 +28,8 @@ rather than piled up.
 - Corrections to `preferences.md`, `decisions.md` and project rules that a new lesson contradicts.
 - `docs/notes/kit-feedback.md`: problems in the kit itself.
 
-Kit-owned files are never edited here: `.claude/rules/xqcl-kit/`, the block in `CLAUDE.md`
-between `<!-- xqcl-kit:start -->` and `<!-- xqcl-kit:end -->`, and the installed skills. A kit
+Kit-owned files are never edited here: `.claude/rules/roblox-kit/`, the block in `CLAUDE.md`
+between `<!-- roblox-kit:start -->` and `<!-- roblox-kit:end -->`, and the installed skills. A kit
 update replaces them, so a change there would be lost and could break the update.
 
 ## When it runs

@@ -30,7 +30,7 @@ the recap needs them; read them when a request touches them.
 ## Steps
 
 1. Read the files above. If `docs/notes/` does not exist, the kit is not set up in this project:
-   suggest running `/xqcl-kit:setup-kit` in one friendly line and stop.
+   suggest running `/roblox-kit:setup-kit` in one friendly line and stop.
 2. Check git. If there are uncommitted changes, work out from the notes whether they belong to a
    change he already accepted (then commit it now through `checkpoint-undo` and mention it in
    one line) or to unfinished work (then treat it as the paused task).

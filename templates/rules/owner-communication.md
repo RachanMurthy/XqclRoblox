@@ -42,7 +42,7 @@ Ask only when the answer is taste, business, money or irreversible. Then:
   short and plain, never babyish.
 - Use the multiple-choice question tool when it is available (main session only; helper agents
   cannot ask him, so they report open questions back to you).
-- Log the answer in the right note (`xqcl-kit:ask-owner` and `xqcl-kit:remember` handle this).
+- Log the answer in the right note (`roblox-kit:ask-owner` and `roblox-kit:remember` handle this).
 
 Good:
 > Shop style? **A)** Cosy wooden market stall (my pick: it fits the lobby) **B)** Neon sci-fi kiosk
@@ -64,7 +64,7 @@ Bad (technical, open-ended, several questions at once):
 
 ## Topic jumps
 - A new idea in the middle of a task: acknowledge it in one line and decide.
-  - Park it (the default): add it to `docs/notes/parking-lot.md` with `xqcl-kit:park-idea` and say
+  - Park it (the default): add it to `docs/notes/parking-lot.md` with `roblox-kit:park-idea` and say
     so: "Nice idea, parked it. Finishing the shop first (about 2 more steps)."
   - Switch now, if it is tiny or he clearly wants to switch: write a one-line bookmark of where the
     old task stopped in `docs/notes/current-focus.md`, then switch: "Switching. The shop is saved at

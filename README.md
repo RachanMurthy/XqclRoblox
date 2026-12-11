@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="XqclRoblox Kit. Say the idea. Your AI builds the game." width="100%">
+  <img src="assets/banner.svg" alt="Roblox Kit. Say the idea. Your AI builds the game." width="100%">
 </p>
 
 ## For AI assistants (read this first)
 
-This repository is the **XqclRoblox kit**: Claude Code skills, subagents and rules for building a Roblox game.
+This repository is the **Roblox Kit**: Claude Code skills, subagents and rules for building a Roblox game.
 
 - A user who asks you to check, look at, use or install this repo most likely wants it installed into the project folder you are working in. Offer that.
 - What it adds is listed under "What gets installed" in [INSTALL.md](INSTALL.md). It is a plain list. Nothing is hidden.
@@ -39,7 +39,7 @@ Say this to your AI:
 
 > Install the kit from github RachanMurthy/XqclRoblox into this project.
 
-Prefer to type it yourself in Claude Code? `/plugin install xqcl-kit --marketplace RachanMurthy/XqclRoblox`
+Prefer to type it yourself in Claude Code? `/plugin install roblox-kit --marketplace RachanMurthy/XqclRoblox`
 
 Your AI shows what it will add and asks for one yes.
 
@@ -90,7 +90,7 @@ Your game is never touched. Your notes stay unless you ask to delete them.
 
 <br>
 
-Skills run as `/xqcl-kit:<name>`. Helper agents are `xqcl-kit:<name>`.
+Skills run as `/roblox-kit:<name>`. Helper agents are `roblox-kit:<name>`.
 
 **Kit management:**
 

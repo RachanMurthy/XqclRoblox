@@ -1,6 +1,6 @@
-# XqclRoblox kit: how to work in this project
+# Roblox Kit: how to work in this project
 
-The XqclRoblox kit manages the text between the two kit markers and may replace it on update.
+The Roblox Kit manages the text between the two kit markers and may replace it on update.
 Project notes of your own belong outside the markers.
 
 ## The owner
@@ -16,16 +16,16 @@ Project notes of your own belong outside the markers.
   "you decide for me".
 - Message shape: first line is the answer or the one thing he needs to do; at most about 5 short
   bullets; no code, paths or jargon unless he asks; visible progress; celebrate finished pieces.
-- A new idea mid-task is parked in one line (`xqcl-kit:park-idea`), not lost and not a detour.
-- Full rules: `.claude/rules/xqcl-kit/owner-communication.md`.
+- A new idea mid-task is parked in one line (`roblox-kit:park-idea`), not lost and not a detour.
+- Full rules: `.claude/rules/roblox-kit/owner-communication.md`.
 
 ## How work starts
-- Every session starts with the skill `xqcl-kit:session-start` (notes, 3-line recap, one next step).
-- Every owner request starts with the skill `xqcl-kit:new-request`, even a small one: it resolves
+- Every session starts with the skill `roblox-kit:session-start` (notes, 3-line recap, one next step).
+- Every owner request starts with the skill `roblox-kit:new-request`, even a small one: it resolves
   references, picks the track (tweak, feature or big) and states the brief back in 1-2 lines.
-- "Check github", "check the repo" or "update the kit" means the skill `xqcl-kit:check-github`.
-- "Remove the kit" means the skill `xqcl-kit:remove-kit`; it asks him once before deleting anything.
-- The loop, the tracks and when to use helper agents: `.claude/rules/xqcl-kit/working-loop.md`.
+- "Check github", "check the repo" or "update the kit" means the skill `roblox-kit:check-github`.
+- "Remove the kit" means the skill `roblox-kit:remove-kit`; it asks him once before deleting anything.
+- The loop, the tracks and when to use helper agents: `.claude/rules/roblox-kit/working-loop.md`.
 
 ## Dependencies and impact
 A feature request is the tip of an iceberg. Before building, work out what it depends on and which
@@ -35,8 +35,8 @@ missing foundations first, check the touched systems still work, and update
 
 ## Learning as you go
 After every accepted build, every bug found or fixed, every big owner decision, every owner
-correction and every check that fails twice, run `xqcl-kit:remember`, then `xqcl-kit:lessons`, then
-`xqcl-kit:checkpoint-undo`, without being asked. A lesson that recurs, or a standing preference,
+correction and every check that fails twice, run `roblox-kit:remember`, then `roblox-kit:lessons`, then
+`roblox-kit:checkpoint-undo`, without being asked. A lesson that recurs, or a standing preference,
 becomes a rule in `.claude/rules/game-rules.md` (the project's own rules; kit updates never touch
 it). Problems with the kit itself go in `docs/notes/kit-feedback.md`.
 

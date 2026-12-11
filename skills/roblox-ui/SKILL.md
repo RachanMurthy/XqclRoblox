@@ -11,7 +11,7 @@ at several screen sizes before it is called done.
 
 Reads: `docs/game/design.md` ("Look and sound" section), `docs/notes/preferences.md`,
 `docs/game/systems-map.md` (which systems feed the UI).
-Writes: `docs/game/systems-map.md` when you add a new screen, and through `xqcl-kit:remember` any
+Writes: `docs/game/systems-map.md` when you add a new screen, and through `roblox-kit:remember` any
 UI taste the owner states.
 
 Recipes, the token table, input details and code: [ui-recipes.md](ui-recipes.md).
@@ -129,13 +129,13 @@ Before calling UI done:
    Offset-only top-level frames, missing UIScale).
 2. Take screenshots through the Studio connection (`screen_capture`) at the phone-aspect HUD review
    camera and with each menu open, if screenshots work in this project.
-3. Hand the screenshots and audit output to the agent `xqcl-kit:visual-reviewer` (checklist items
+3. Hand the screenshots and audit output to the agent `roblox-kit:visual-reviewer` (checklist items
    15-22) and fix what it returns.
 4. If screenshots do not work, ask the owner once per milestone for one phone screenshot, in plain
    words.
 
 ## Hand-off
 
-World visuals, sound and effects go to `xqcl-kit:roblox-visuals`. General "make it better"
-requests go to `xqcl-kit:polish-pass`. When the UI is built and reviewed, continue with
-`xqcl-kit:verify-and-show`.
+World visuals, sound and effects go to `roblox-kit:roblox-visuals`. General "make it better"
+requests go to `roblox-kit:polish-pass`. When the UI is built and reviewed, continue with
+`roblox-kit:verify-and-show`.

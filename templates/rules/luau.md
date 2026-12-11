@@ -6,7 +6,7 @@ paths:
 # Luau code rules
 
 Short rules for every Luau file. The reasons and the patterns are in the skill
-`xqcl-kit:roblox-code`; read it before writing networking, saving, purchases or performance code.
+`roblox-kit:roblox-code`; read it before writing networking, saving, purchases or performance code.
 
 1. The server is the only source of truth. Money, damage, inventory, purchases, cooldowns and
    positions that matter are decided and stored on the server. Clients send intents ("buy item

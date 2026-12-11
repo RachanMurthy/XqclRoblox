@@ -1,6 +1,6 @@
 ---
 name: remove-kit
-description: Removes the XqclRoblox kit from the owner's game project, exactly by the install manifest. Use when the owner says "remove the kit", "uninstall the kit", "take the kit out" or types /xqcl-kit:remove-kit. Asks him one plain question before deleting anything. Deletes only what the kit added and nobody changed since (rules, the CLAUDE.md block, the kit's settings keys, the zip copy, the plugin, and companions the kit installed), keeps anything that was changed and the owner's notes, restores backups where safe, and ends with a plain report of what was removed, kept and restored. Never touches game code.
+description: Removes the Roblox Kit from the owner's game project, exactly by the install manifest. Use when the owner says "remove the kit", "uninstall the kit", "take the kit out" or types /roblox-kit:remove-kit. Asks him one plain question before deleting anything. Deletes only what the kit added and nobody changed since (rules, the CLAUDE.md block, the kit's settings keys, the zip copy, the plugin, and companions the kit installed), keeps anything that was changed and the owner's notes, restores backups where safe, and ends with a plain report of what was removed, kept and restored. Never touches game code.
 ---
 
 # Remove the kit
@@ -12,7 +12,7 @@ assets are never touched.
 - This skill's folder: `${CLAUDE_SKILL_DIR}`. Hash and compare commands, the manifest format and
   the meaning of each entry are in `${CLAUDE_SKILL_DIR}/../setup-kit/template-sync.md`
   (sections 3 and 4). Read them before step 3.
-- Notes read: `.claude/xqcl-kit/manifest.json`. Notes written: none. The owner's notes are kept
+- Notes read: `.claude/roblox-kit/manifest.json`. Notes written: none. The owner's notes are kept
   unless he asks for them to go: everything in `docs/notes/` and `docs/game/`,
   `docs/assets/LICENSES.md`, and the project's own rules in `.claude/rules/game-rules.md`.
 - Work through the steps in order: project files first, the plugin last, because this skill is
@@ -32,13 +32,13 @@ Checklist:
 ```
 
 ## 1. Read the manifest
-Read `.claude/xqcl-kit/manifest.json`. If it is missing or does not parse, remove only items that
-are certainly the kit's: the text between `<!-- xqcl-kit:start -->` and `<!-- xqcl-kit:end -->` in
-`CLAUDE.md` (markers included), the folder `.claude/rules/xqcl-kit/`, the folder
-`.claude/skills/xqcl-kit/`, and the keys `extraKnownMarketplaces.xqcl` and `enabledPlugins.xqcl-kit@xqcl`
+Read `.claude/roblox-kit/manifest.json`. If it is missing or does not parse, remove only items that
+are certainly the kit's: the text between `<!-- roblox-kit:start -->` and `<!-- roblox-kit:end -->` in
+`CLAUDE.md` (markers included), the folder `.claude/rules/roblox-kit/`, the folder
+`.claude/skills/roblox-kit/`, and the keys `extraKnownMarketplaces.roblox-kit` and `enabledPlugins.roblox-kit@roblox-kit`
 in `.claude/settings.json`. Treat companions as not installed by the kit and the notes as the
 owner's. Ask the question in step 2, remove those items, skip step 4, then do steps 5-7 (plugin
-route if `claude plugin list` shows `xqcl-kit`, zip route if `.claude/skills/xqcl-kit/` exists).
+route if `claude plugin list` shows `roblox-kit`, zip route if `.claude/skills/roblox-kit/` exists).
 
 ## 2. One question to the owner
 Show what will happen in plain words and ask once. For example:
@@ -69,15 +69,15 @@ restored, and anything that failed.
     the same apart from line endings, the removal is exact. If they differ, keep the result (the
     differences are later changes by the owner or other tools) and do not restore the backup.
   - A marker is missing or doubled: do not guess. Leave `CLAUDE.md` as it is, keep the backup in
-    `.claude/xqcl-kit/backup/CLAUDE.md`, and list it in the report as "could not remove safely".
+    `.claude/roblox-kit/backup/CLAUDE.md`, and list it in the report as "could not remove safely".
 - `keys-merged` (`.claude/settings.json`): do this after step 4 and step 5, because the
   `claude plugin` commands also edit this file. Then remove only the listed keys that are still
   there, plus any object left empty by that (for example an empty `enabledPlugins`). Keep every
   other key. If the file is now `{}` and `fileExisted` is `false`, delete it. Confirm the file still
   parses (`Get-Content -Raw -LiteralPath ".claude/settings.json" | ConvertFrom-Json | Out-Null` on
   Windows).
-- `folder-created` (`.claude/skills/xqcl-kit/`): handled in step 5.
-- Helper memory: if `.claude/agent-memory/` holds folders whose names start with `xqcl-kit`, they
+- `folder-created` (`.claude/skills/roblox-kit/`): handled in step 5.
+- Helper memory: if `.claude/agent-memory/` holds folders whose names start with `roblox-kit`, they
   are the kit helpers' own memory; delete them and list them as removed.
 - Notes: only with answer B, delete each path in `userData` (folders such as `docs/notes/plans/`
   with their contents), then any of `docs/notes/`, `docs/game/` and `docs/assets/` left empty.
@@ -100,27 +100,27 @@ list it in the report and continue.
 ## 5. Remove the kit itself
 Plugin route (`"route": "plugin"`):
 ```
-claude plugin uninstall xqcl-kit@xqcl --scope project
+claude plugin uninstall roblox-kit@roblox-kit --scope project
 ```
-Then run `claude plugin list`. If no other project or the user still has `xqcl-kit` installed,
+Then run `claude plugin list`. If no other project or the user still has `roblox-kit` installed,
 also run:
 ```
-claude plugin marketplace remove xqcl
+claude plugin marketplace remove roblox-kit
 ```
-If `xqcl-kit` is still installed elsewhere, skip that line, because removing the marketplace would
+If `roblox-kit` is still installed elsewhere, skip that line, because removing the marketplace would
 remove the kit there too.
 
 Zip route (`"route": "zip"`): delete the kit's own folder.
-PowerShell `Remove-Item -LiteralPath ".claude/skills/xqcl-kit" -Recurse`, Mac or Git Bash
-`rm -r ".claude/skills/xqcl-kit"`.
+PowerShell `Remove-Item -LiteralPath ".claude/skills/roblox-kit" -Recurse`, Mac or Git Bash
+`rm -r ".claude/skills/roblox-kit"`.
 
 Now finish the `keys-merged` entry from step 3.
 
 ## 6. Clean up the kit's folders
-- Delete `.claude/xqcl-kit/originals/` and the manifest.
-- Delete `.claude/xqcl-kit/backup/` unless step 3 kept a backup for "could not remove safely"; in
+- Delete `.claude/roblox-kit/originals/` and the manifest.
+- Delete `.claude/roblox-kit/backup/` unless step 3 kept a backup for "could not remove safely"; in
   that case keep the backup folder and say where it is in the report.
-- Delete these folders if they are now empty: `.claude/xqcl-kit/`, `.claude/rules/xqcl-kit/`,
+- Delete these folders if they are now empty: `.claude/roblox-kit/`, `.claude/rules/roblox-kit/`,
   `.claude/rules/`, `.claude/skills/`. Leave `.claude/` itself.
 - If the manifest has a `gitCheckpoint`, leave the git history alone; it is the owner's.
 

@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 ALLOW_MARKER = "kit-scan: allow"  # kit-scan: allow
-KIT_MARKER_COMMENTS = ("<!-- xqcl-kit:start -->", "<!-- xqcl-kit:end -->")  # kit-scan: allow
+KIT_MARKER_COMMENTS = ("<!-- roblox-kit:start -->", "<!-- roblox-kit:end -->")  # kit-scan: allow
 
 # Files and folders that end users' agents load or read. Used by --all.
 KIT_SCOPE = (

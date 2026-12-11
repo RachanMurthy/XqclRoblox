@@ -34,7 +34,7 @@ Decide what kind of message it is before anything else:
 | "Undo that", "put it back", "I liked it before" | `checkpoint-undo` |
 | "I don't like it", "meh", "not like that" | Treat as taste, not a bug: one either/or question through `ask-owner` ("Too plain or too busy?"), offer undo, record the dislike with `remember` |
 | "Make it look cooler", "make it pop", "make it feel better" | Brief as usual, then `polish-pass` instead of `plan-feature` |
-| "Publish it", "put it live", "update the game" | Explain in one line that publishing goes through `/xqcl-kit:publish-game`, which he types himself so nothing goes public by accident |
+| "Publish it", "put it live", "update the game" | Explain in one line that publishing goes through `/roblox-kit:publish-game`, which he types himself so nothing goes public by accident |
 | "Where were we", "what next" | `session-start` |
 | A preference or correction ("I hate neon", "always ask before deleting") | Save with `remember`, confirm in one line, carry on |
 

@@ -20,9 +20,9 @@ One line per folder and significant file: `path`: what lives here, and when to t
 
 ## Plugin
 
-- `.claude-plugin/marketplace.json`: marketplace `xqcl` listing the plugin; touch when the plugin entry changes, never add a `version`.
-- `.claude-plugin/plugin.json`: plugin `xqcl-kit` metadata, no `version` field; touch for metadata changes only, with extra review.
-- `skills/`: one folder per skill, run as `/xqcl-kit:<name>`; names are fixed in SPEC section 4.
+- `.claude-plugin/marketplace.json`: marketplace `roblox-kit` listing the plugin; touch when the plugin entry changes, never add a `version`.
+- `.claude-plugin/plugin.json`: plugin `roblox-kit` metadata, no `version` field; touch for metadata changes only, with extra review.
+- `skills/`: one folder per skill, run as `/roblox-kit:<name>`; names are fixed in SPEC section 4.
 - `skills/<name>/SKILL.md`: the skill itself (frontmatter plus body under 500 lines); touch to change how that skill behaves.
 - `skills/<name>/*.md`: reference files beside a SKILL.md, one level deep, linked from it; touch for long detail.
 - `skills/setup-kit/`, `skills/check-github/`, `skills/remove-kit/`: install sync, update and uninstall; extra review, they change the owner's project.
@@ -30,7 +30,7 @@ One line per folder and significant file: `path`: what lives here, and when to t
 - `skills/roblox-setup/`, `roblox-code/`, `roblox-visuals/`, `roblox-ui/`, `polish-pass/`, `game-design/`, `roblox-rules/`, `publish-game/`: Roblox craft; touch when Roblox practice or policy changes (re-check dates).
 - `agents/`: one file per subagent (`researcher`, `system-mapper`, `builder`, `reviewer`, `playtester`, `visual-reviewer`); touch to change an agent's job or return format.
 - `templates/CLAUDE.block.md`: text placed between the kit markers in the owner's `CLAUDE.md`, at most 70 lines; touch with care, it loads every session.
-- `templates/rules/`: rule files copied to `.claude/rules/xqcl-kit/` in the owner's project; touch to change standing rules.
+- `templates/rules/`: rule files copied to `.claude/rules/roblox-kit/` in the owner's project; touch to change standing rules.
 - `templates/notes/`: starting files for the owner's notes and game docs (SPEC section 5); touch to change their starting shape.
 - `assets/`: original SVG artwork for the README; touch when the artwork changes.
 

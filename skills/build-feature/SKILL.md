@@ -24,7 +24,7 @@ building in fresh contexts and report back. Nobody claims a task done without ev
 ## Before briefing anyone
 
 1. Load the craft skills the tasks need, so your briefs carry the right rules:
-   `xqcl-kit:roblox-code` for any code, `xqcl-kit:roblox-visuals` and `xqcl-kit:roblox-ui` for
+   `roblox-kit:roblox-code` for any code, `roblox-kit:roblox-visuals` and `roblox-kit:roblox-ui` for
    anything players look at. Pull the rules that matter for each task into its brief, and tell
    the worker to load the same skill.
 2. Decide whether agents are worth it. A plan of one or two small tasks in a couple of files is
@@ -68,7 +68,7 @@ tool offers it.
 | heavy | Unfamiliar or messy code, multi-file changes, root-cause debugging | opus, xhigh |
 | fable | Very hard logic or bugs that resisted a heavy attempt | fable, high |
 
-### Brief for `xqcl-kit:builder`
+### Brief for `roblox-kit:builder`
 
 The builder sees nothing of this conversation. Every brief is self-contained:
 
@@ -93,7 +93,7 @@ The builder sees nothing of this conversation. Every brief is self-contained:
 
 ### Review every result
 
-Before accepting a task, run `xqcl-kit:reviewer` with the brief, the task's "Done when" list and
+Before accepting a task, run `roblox-kit:reviewer` with the brief, the task's "Done when" list and
 the changed files. It reports only blocking gaps. Then:
 
 - **No blocking gaps and evidence present:** accept. Mark it in the plan file, update progress.

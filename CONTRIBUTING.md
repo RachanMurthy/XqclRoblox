@@ -1,4 +1,4 @@
-# Contributing to XqclRoblox
+# Contributing to Roblox Kit
 
 Thank you for wanting to help. This kit turns Claude Code into a Roblox game studio for people who
 are not programmers. Its skills and agents are instructions that other people's AI agents read and

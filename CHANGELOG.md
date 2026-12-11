@@ -7,9 +7,14 @@ project follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Changed
+
+- Renamed the plugin `xqcl-kit` and the marketplace `xqcl` to `roblox-kit` (install id
+  `roblox-kit@roblox-kit`). Existing installs: see "Migrating from xqcl-kit" in INSTALL.md.
+
 ### Added
 
-- Claude Code plugin `xqcl-kit` and marketplace `xqcl`, installable straight from this repository.
+- Claude Code plugin `roblox-kit` and marketplace `roblox-kit`, installable straight from this repository.
 - Kit management skills: `setup-kit`, `check-github` (update) and `remove-kit` (clean uninstall by
   manifest).
 - Way-of-working skills for a non-technical owner: `session-start`, `new-request`, `ask-owner`,

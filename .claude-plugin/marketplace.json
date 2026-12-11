@@ -1,10 +1,10 @@
 {
-  "name": "xqcl",
-  "description": "XqclRoblox kit for Claude Code",
-  "owner": { "name": "XqclRoblox maintainers" },
+  "name": "roblox-kit",
+  "description": "Roblox Kit for Claude Code",
+  "owner": { "name": "Roblox Kit maintainers" },
   "plugins": [
     {
-      "name": "xqcl-kit",
+      "name": "roblox-kit",
       "source": "./",
       "description": "Skills, helpers and rules for building a Roblox game with Claude Code"
     }

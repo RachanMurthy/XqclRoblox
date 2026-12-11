@@ -78,5 +78,5 @@ print(c, "memory MB:", game:GetService("Stats"):GetTotalMemoryUsageMb(),
 	"physics FPS:", workspace:GetRealPhysicsFPS())
 ```
 
-Write the numbers into the review notes you give to `xqcl-kit:visual-reviewer`, so it can judge
+Write the numbers into the review notes you give to `roblox-kit:visual-reviewer`, so it can judge
 checklist items 26 and 27.

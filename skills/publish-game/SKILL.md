@@ -21,7 +21,7 @@ him what he sees and adapt.
   `docs/game/changelog.md`, `docs/notes/current-focus.md`, `docs/notes/decisions.md`.
 - Write: `docs/game/changelog.md` (what shipped, date, version note), `docs/notes/current-focus.md`
   (launch status and what to watch), `docs/notes/decisions.md` (prices, release level), the
-  design doc's change log (through `xqcl-kit:remember`).
+  design doc's change log (through `roblox-kit:remember`).
 
 ## Reference files
 
@@ -49,7 +49,7 @@ Keep two separate experiences: Test (private) and Live. Because they are separat
 saved data, so mistakes there cannot harm real players' progress.
 
 1. Build and publish to Test first. Never try a saved-data change on Live.
-2. Run the pre-launch or update check on a phone and a PC (`xqcl-kit:verify-and-show` with `xqcl-kit:playtester`).
+2. Run the pre-launch or update check on a phone and a PC (`roblox-kit:verify-and-show` with `roblox-kit:playtester`).
 3. Publish the same build to Live (Studio File > Publish to Roblox, done by the owner or with his
    signed-in Studio). Add a note to the version in Version History.
 4. Old servers keep the old version until they close; for breaking changes the owner restarts
@@ -101,13 +101,13 @@ You prepare, the owner saves where his sign-in is needed.
 
 You draft the answers from what is in the game and walk the owner through submitting them (owner
 steps, section D). Target Minimal or Mild for the widest audience. Retake whenever content changes.
-Run `xqcl-kit:roblox-rules` first so the answers match the game.
+Run `roblox-kit:roblox-rules` first so the answers match the game.
 Re-check: https://create.roblox.com/docs/production/promotion/content-maturity
 
 ## 5. Money set-up (seen Dec 2026)
 
 Every paid item is optional, fair and earnable in play where possible. Plan items in the design
-doc's money section, then build them with `xqcl-kit:roblox-code`. Creators keep about 70 % of in-game Robux
+doc's money section, then build them with `roblox-kit:roblox-code`. Creators keep about 70 % of in-game Robux
 sales. Show every price from `GetProductInfoAsync`.
 
 - Game pass: one-time, permanent perk. Check ownership on the server.
@@ -150,7 +150,7 @@ sales. Show every price from `GetProductInfoAsync`.
 Fair-price norms from developer practice (not official): passes 25-500 Robux, a starter pack
 under 100 Robux, currency packs with better value at higher tiers. Contextual offers (a skip after
 3 fails) beat shop spam. Prices are a business decision: propose them with a reason, the owner
-approves through `xqcl-kit:ask-owner`.
+approves through `roblox-kit:ask-owner`.
 
 ## 6. Steps for the owner
 
@@ -181,13 +181,13 @@ the one number that matters most, what it means, what you suggest next.
 - Traffic peaks on Saturdays; releasing before the weekend is common developer practice (not
   official advice).
 - Post update notes in the description and an in-game "what's new".
-- Plan the first update before launch. Rank update work with the `xqcl-kit:game-design` priority rule.
+- Plan the first update before launch. Rank update work with the `roblox-kit:game-design` priority rule.
 Re-check: https://create.roblox.com/docs/production/game-design/liveops-essentials
 
 ## Flow
 
 1. Confirm the target (Test or Live, release level) in one line.
-2. Run `xqcl-kit:roblox-rules` and the pre-launch checklist; fix P0 items first.
+2. Run `roblox-kit:roblox-rules` and the pre-launch checklist; fix P0 items first.
 3. Prepare store page, rating draft and money items.
 4. Walk the owner through his steps one at a time.
 5. Publish to Test, verify, then Live; note the version.
@@ -195,5 +195,5 @@ Re-check: https://create.roblox.com/docs/production/game-design/liveops-essentia
 
 ## Hand-off
 
-Before publishing, hand to `xqcl-kit:verify-and-show` for the final playtest. After publishing, hand to
-`xqcl-kit:remember` to update the changelog, current focus and design doc.
+Before publishing, hand to `roblox-kit:verify-and-show` for the final playtest. After publishing, hand to
+`roblox-kit:remember` to update the changelog, current focus and design doc.
