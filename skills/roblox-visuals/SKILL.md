@@ -11,7 +11,7 @@ the result (a screenshot through the Studio connection when it works).
 
 Reads: `docs/game/design.md` ("Look and sound" section), `docs/notes/preferences.md`,
 `docs/game/systems-map.md`.
-Writes: `docs/game/design.md` ("Look and sound" section), and through `xqcl-kit:remember` any taste
+Writes: `docs/game/design.md` ("Look and sound" section), and through `roblox-kit:remember` any taste
 the owner states.
 
 Reference files (read the one you need, when you need it):
@@ -26,7 +26,7 @@ Reference files (read the one you need, when you need it):
 ## 1. Art direction first
 
 Before the first visual change in a project, make sure the "Look and sound" section of
-`docs/game/design.md` (the structure `xqcl-kit:game-design` owns) holds a concrete art direction.
+`docs/game/design.md` (the structure `roblox-kit:game-design` owns) holds a concrete art direction.
 If it is missing or vague, fill it in before building anything visual:
 
 - Mood in one line (for example "bright, bouncy simulator" or "tense night horror").
@@ -42,14 +42,14 @@ If it is missing or vague, fill it in before building anything visual:
 How to fill it:
 - Take what you can from `docs/notes/preferences.md` and the design doc (setup-kit already asked
   about mood and players).
-- If the look is still open, ask the owner once through `xqcl-kit:ask-owner`: "Which 2-3 Roblox
+- If the look is still open, ask the owner once through `roblox-kit:ask-owner`: "Which 2-3 Roblox
   games should ours look like?" with a recommended mood and "you decide for me". Never ask him
   about lighting settings, colours as numbers, or materials.
 - Then decide the rest yourself and tell him in one line ("I went with a bright cartoony look,
   sunny sky, soft pastel colours").
 
 Every later visual change follows this section. If a change would break it, ask before changing
-direction, then update the section through `xqcl-kit:remember`.
+direction, then update the section through `roblox-kit:remember`.
 
 ## 2. Lighting and atmosphere
 
@@ -129,12 +129,12 @@ After every visual change:
    (named `CFrameValue`s in `ServerStorage/ReviewCams`: spawn wide, spawn close, main area, shop
    UI, night view, phone-aspect HUD; create them the first time). `screen_capture` behaviour in
    Edit versus Play mode changed during 2026: check this first in this project, note which mode
-   works in `docs/notes/lessons.md` through `xqcl-kit:lessons`, and use that mode.
+   works in `docs/notes/lessons.md` through `roblox-kit:lessons`, and use that mode.
 2. Look at each image yourself and compare it with the art direction and the previous capture.
 3. Run the numeric checks without images: grey default parts, missing Atmosphere or Sky, and the
    budget report (scripts in visual-budget.md).
 4. Before calling a visual milestone done, hand the screenshots to the agent
-   `xqcl-kit:visual-reviewer`, which did not build the scene, and fix what it returns.
+   `roblox-kit:visual-reviewer`, which did not build the scene, and fix what it returns.
 5. If screenshots do not work, answer the visual checklist (in the visual-reviewer agent) in
    writing, then ask the owner once per milestone in plain words: "Please open the game on your
    phone, take a screenshot of the first screen you see, and send it here."
@@ -143,6 +143,6 @@ Never ask the owner technical questions about the look. Ask about what the playe
 
 ## Hand-off
 
-Interface work goes to `xqcl-kit:roblox-ui`. When the owner asks for "cooler" or "better" in
-general, use `xqcl-kit:polish-pass`. When the visual work is built and reviewed, continue with
-`xqcl-kit:verify-and-show`.
+Interface work goes to `roblox-kit:roblox-ui`. When the owner asks for "cooler" or "better" in
+general, use `roblox-kit:polish-pass`. When the visual work is built and reviewed, continue with
+`roblox-kit:verify-and-show`.

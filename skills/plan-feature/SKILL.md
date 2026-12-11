@@ -37,8 +37,8 @@ cascade into errors later.
 Copy this checklist into your working notes and tick it off:
 
 - [ ] 1. Explore the existing code and docs
-- [ ] 2. Map dependencies with `xqcl-kit:system-mapper`
-- [ ] 3. Research unfamiliar areas with `xqcl-kit:researcher`
+- [ ] 2. Map dependencies with `roblox-kit:system-mapper`
+- [ ] 3. Research unfamiliar areas with `roblox-kit:researcher`
 - [ ] 4. Add the polish list
 - [ ] 5. Write the plan file
 - [ ] 6. Show the owner a 3-5 line summary; ask only taste questions
@@ -52,7 +52,7 @@ missing or clearly stale, note that; the system-mapper will help rebuild it.
 
 ### 2. Map dependencies
 
-Run the agent `xqcl-kit:system-mapper` with a self-contained brief: the plain brief, the path of
+Run the agent `roblox-kit:system-mapper` with a self-contained brief: the plain brief, the path of
 `docs/game/systems-map.md`, and the folders that hold game code. It returns:
 
 - **Depends on:** systems the feature needs (saved data, currency, UI framework, networking,
@@ -72,7 +72,7 @@ Research when the mechanic is new to this project, depends on a Roblox service o
 have not used here, or the owner asked for "the best way". Skip research for things the craft
 skills (`roblox-code`, `roblox-visuals`, `roblox-ui`) already cover.
 
-Scale the number of `xqcl-kit:researcher` agents to the question:
+Scale the number of `roblox-kit:researcher` agents to the question:
 
 - A simple lookup ("how does Roblox limit text in chat bubbles?"): 1 agent.
 - A comparison ("three ways to make pets follow the player"): 2 to 4 agents, one per option.

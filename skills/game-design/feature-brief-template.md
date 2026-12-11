@@ -1,7 +1,7 @@
 # Feature brief template
 
 One brief per feature, saved as `docs/game/features/<feature-name>.md` (lowercase, hyphens).
-The `xqcl-kit:game-design` skill writes it before `xqcl-kit:plan-feature` plans the build, and updates the status and
+The `roblox-kit:game-design` skill writes it before `roblox-kit:plan-feature` plans the build, and updates the status and
 result sections later. Keep it under one screen; the owner never needs to read it.
 
 Copy everything below the line.

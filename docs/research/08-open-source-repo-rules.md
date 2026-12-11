@@ -1,4 +1,4 @@
-# 08 - Open-source repo rules for the XqclRoblox kit (researched 2026-12-10)
+# 08 - Open-source repo rules for the Roblox Kit (researched 2026-12-10)
 
 Scope: making `github.com/RachanMurthy/XqclRoblox` (public, personal account) solid and
 contributor-ready. The kit is AI-instruction content (skills, agents, rules, hooks, plugin and
@@ -66,7 +66,7 @@ supply-chain event. Anything not confirmed from a primary source is marked **UNV
 21. `.gitattributes` with `* text=auto eol=lf`, `.ps1/.cmd/.bat` as CRLF, so Windows and Mac
     contributors produce identical diffs (prevents invisible whole-file churn in reviews).
 22. Avoid names Claude Code reserves: plugin names may not start with `claude-`, `anthropic-`,
-    `cc-plugin-`; use e.g. `xqcl-roblox`.
+    `cc-plugin-`; use e.g. `roblox-kit`.
 
 ---
 
@@ -93,7 +93,7 @@ your AI agent will follow. Install only from tagged releases; review hooks befor
 
 ### LICENSE
 Apache-2.0 full text from choosealicense.com/licenses/apache-2.0/ (copyright line
-"Copyright 2026 RachanMurthy and XqclRoblox contributors"). Set `"license": "Apache-2.0"` in
+"Copyright 2026 RachanMurthy and Roblox Kit contributors"). Set `"license": "Apache-2.0"` in
 `plugin.json` (SPDX id is what the manifest expects). Why not CC-BY: choosealicense notes
 Creative Commons "does not recommend its licenses be used for software"; the kit is mixed but
 executable parts (hooks, scripts) dominate the risk. Why not MIT: no patent grant and no explicit

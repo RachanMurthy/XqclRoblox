@@ -12,8 +12,8 @@ choices, build the one he picks, and remember what he liked.
 Reads: `docs/notes/preferences.md`, `docs/notes/current-focus.md`, `docs/game/design.md` (Art
 direction section), `docs/game/systems-map.md`, `docs/notes/decisions.md`.
 Writes (through the named skills): `docs/notes/preferences.md` and `docs/game/design.md` via
-`xqcl-kit:remember`, the owner's answer via `xqcl-kit:ask-owner`, and new ideas via
-`xqcl-kit:park-idea`.
+`roblox-kit:remember`, the owner's answer via `roblox-kit:ask-owner`, and new ideas via
+`roblox-kit:park-idea`.
 
 Copy this checklist and track it:
 
@@ -32,21 +32,21 @@ Copy this checklist and track it:
 Resolve the reference the usual way: the last thing shown or changed, then
 `docs/notes/current-focus.md`, then the parking lot and decisions, then the design doc. If one
 reading is clear, say it in one line ("Polishing the shop area and its menu."). If two readings
-need different work, ask one quick either/or question through `xqcl-kit:ask-owner`. If nothing
+need different work, ask one quick either/or question through `roblox-kit:ask-owner`. If nothing
 narrower fits, polish what the player sees in the first minute: spawn area, HUD and the core action.
 
 ## 2. Look at the current state
 
 Gather evidence before you suggest anything:
 - Screenshots through the Studio connection (`screen_capture`) from the review cameras, as
-  described in `xqcl-kit:roblox-visuals` section 6. If screenshots do not work in this project,
+  described in `roblox-kit:roblox-visuals` section 6. If screenshots do not work in this project,
   use the numeric checks instead.
 - The numeric checks from the roblox-visuals reference files: default grey parts, missing
-  Atmosphere or Sky, the budget report, and the UI audit script from `xqcl-kit:roblox-ui`.
+  Atmosphere or Sky, the budget report, and the UI audit script from `roblox-kit:roblox-ui`.
 - A short playtest of the core action, if the Studio connection allows it, to judge feedback and
   sound: does each action have two kinds of feedback within one frame?
 - The "Look and sound" section of the design doc. If it is missing, write it first, following
-  `xqcl-kit:roblox-visuals` section 1.
+  `roblox-kit:roblox-visuals` section 1.
 
 ## 3. Find the biggest gaps
 
@@ -64,7 +64,7 @@ than a slightly different shade of blue. Keep every direction inside the phone b
 
 ## 4. Offer 2-3 directions to the owner
 
-Use `xqcl-kit:ask-owner`. Each direction is a short bundle of changes described by what the player
+Use `roblox-kit:ask-owner`. Each direction is a short bundle of changes described by what the player
 would see, hear or feel, never by settings. Include a recommendation and "you decide for me".
 
 Example shape (adapt to the game):
@@ -83,37 +83,37 @@ Rules for directions:
   changes the look of the whole game, say so in plain words.
 - Each must be buildable now with what the kit can make (roblox-visuals section 3). If one needs
   assets you cannot make (music, a custom skybox, character art), say what you would use instead.
-- Small enough to finish in one sitting; park bigger ideas with `xqcl-kit:park-idea`.
+- Small enough to finish in one sitting; park bigger ideas with `roblox-kit:park-idea`.
 
 ## 5. Build the chosen direction
 
 Write a 3-6 line plain brief for the chosen direction (which areas, what the player will notice,
-what stays the same), then run it through `xqcl-kit:build-feature`. The builders follow
-`xqcl-kit:roblox-visuals` and `xqcl-kit:roblox-ui`: lighting through the `LightingPreset` module,
+what stays the same), then run it through `roblox-kit:build-feature`. The builders follow
+`roblox-kit:roblox-visuals` and `roblox-kit:roblox-ui`: lighting through the `LightingPreset` module,
 colours through `Palette`, UI through `UITheme`, effects on the client, the juice checklist, and
 the budget.
 
 If the direction touches saved data, currency or the shop, it is no longer just polish: route it
-through `xqcl-kit:plan-feature` first.
+through `roblox-kit:plan-feature` first.
 
 ## 6. Review and fix
 
 Take fresh screenshots from the same review cameras and run the numeric checks again. Hand the
 before and after screenshots, the budget report, the UI audit output and the brief to the agent
-`xqcl-kit:visual-reviewer`. Fix the items it returns, highest value first, then re-check. Stop when
+`roblox-kit:visual-reviewer`. Fix the items it returns, highest value first, then re-check. Stop when
 it returns no fix that clearly matters; do not chase nitpicks.
 
 ## 7. Show the owner and remember his taste
 
 - Show the result in plain words: the first line says what changed, then at most 5 short bullets of
-  what he will notice. Offer the demo steps through `xqcl-kit:verify-and-show`.
+  what he will notice. Offer the demo steps through `roblox-kit:verify-and-show`.
 - Ask nothing technical. If screenshots were not possible, ask once for a phone screenshot.
-- Record what he chose and anything he said he liked or disliked through `xqcl-kit:remember`
+- Record what he chose and anything he said he liked or disliked through `roblox-kit:remember`
   (preferences, and the "Look and sound" section if the look changed). Next time, lead with options
   closer to his taste.
 - Celebrate the finished piece briefly.
 
 ## Hand-off
 
-After the owner has seen the result, continue with `xqcl-kit:verify-and-show` for the demo steps,
-then `xqcl-kit:checkpoint-undo` so the accepted change has a checkpoint.
+After the owner has seen the result, continue with `roblox-kit:verify-and-show` for the demo steps,
+then `roblox-kit:checkpoint-undo` so the accepted change has a checkpoint.

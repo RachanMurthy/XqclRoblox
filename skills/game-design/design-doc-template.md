@@ -1,6 +1,6 @@
 # Design doc template (structure of docs/game/design.md)
 
-The `xqcl-kit:game-design` skill owns this structure. Create `docs/game/design.md` from it when missing;
+The `roblox-kit:game-design` skill owns this structure. Create `docs/game/design.md` from it when missing;
 when it exists, keep the owner's content and add missing sections in this order. Write in plain
 words a player would understand. Keep each section short; detail belongs in feature briefs under
 `docs/game/features/`.

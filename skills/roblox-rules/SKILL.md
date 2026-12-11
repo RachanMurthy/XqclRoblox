@@ -16,7 +16,7 @@ if it changed, follow the page and tell the orchestrating skill so the kit can b
 - Read: `docs/game/design.md` (content rating target, money section), the current feature brief in
   `docs/game/features/`, `docs/game/systems-map.md` (which data stores hold player data).
 - Write: rule-driven decisions to `docs/notes/decisions.md`; asset sources to
-  `docs/assets/LICENSES.md`; a one-line lesson to `docs/notes/lessons.md` (through `xqcl-kit:lessons`) when
+  `docs/assets/LICENSES.md`; a one-line lesson to `docs/notes/lessons.md` (through `roblox-kit:lessons`) when
   a rule caught something.
 
 ## Checklist
@@ -57,7 +57,7 @@ game being removed and offer the allowed version again. Rules are not owner pref
   Kids (5-8) and Select (9-15); Moderate reaches Select 9+ and 16+; Restricted is age-verified 18+
   only and cannot be reverted. Retake it whenever content changes (resubmitting pauses ads
   eligibility for a while). Inaccurate answers lead to moderation. You draft the answers; the owner
-  confirms and submits (`xqcl-kit:publish-game`).
+  confirms and submits (`roblox-kit:publish-game`).
   Re-check: https://create.roblox.com/docs/production/promotion/content-maturity
 - Roblox is moving to IARC ratings. Kids and Select games without IARC ratings by 26 Jan 2027 may
   be removed from that catalogue in Australia; existing games must review and accept pre-filled
@@ -78,7 +78,7 @@ game being removed and offer the allowed version again. Rules are not owner pref
 - Any other text a player types or that comes from outside (pet names, signs, plot names) must be
   filtered on the server with `TextService:FilterStringAsync` before anyone sees it, then shown
   with the broadcast or per-user result. On filter failure show nothing. Filter on submit, and
-  re-filter stored text when showing it again. Unfiltered games may be removed. `xqcl-kit:roblox-code` has
+  re-filter stored text when showing it again. Unfiltered games may be removed. `roblox-kit:roblox-code` has
   the implementation.
   Re-check: https://create.roblox.com/docs/ui/text-filtering
 
@@ -134,10 +134,10 @@ game being removed and offer the allowed version again. Rules are not owner pref
   PolicyService too. Re-check: https://create.roblox.com/docs/production/monetization/immersive-ads
 - Titles that promise rewards or "free Robux" get less exposure in discovery.
   Re-check: https://create.roblox.com/docs/discovery
-- Program details (shares, prices, payouts) live in `xqcl-kit:publish-game`.
+- Program details (shares, prices, payouts) live in `roblox-kit:publish-game`.
 
 ## Hand-off
 
-Return to the skill that called you (usually `xqcl-kit:plan-feature`, `xqcl-kit:build-feature` or `xqcl-kit:publish-game`)
+Return to the skill that called you (usually `roblox-kit:plan-feature`, `roblox-kit:build-feature` or `roblox-kit:publish-game`)
 with either "clear" or the list of changes needed. If you were started directly by the owner's
-question, answer in one or two lines and hand to `xqcl-kit:new-request` if he wants something built.
+question, answer in one or two lines and hand to `roblox-kit:new-request` if he wants something built.

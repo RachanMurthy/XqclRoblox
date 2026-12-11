@@ -3,7 +3,7 @@
 Last updated: YYYY-MM-DD    Stage: pitch | prototype | vertical slice | soft launch | live
 
 Purpose: the living design of the game in plain words a player would understand. The skill
-`xqcl-kit:game-design` owns this structure. Length target: under 200 lines; keep each section
+`roblox-kit:game-design` owns this structure. Length target: under 200 lines; keep each section
 short, and put feature detail in briefs under `docs/game/features/`.
 
 ## Pitch

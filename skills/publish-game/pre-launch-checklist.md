@@ -25,7 +25,7 @@ Money (P0 where it applies)
 12. Paid random items show odds adding to 100 % and are PolicyService-gated.
 13. Ads, subscriptions and commerce PolicyService-gated (if used).
 
-Rules (P0, details in `xqcl-kit:roblox-rules`)
+Rules (P0, details in `roblox-kit:roblox-rules`)
 14. All player text filtered on the server.
 15. Chat uses TextChatService; the game works for players who cannot chat.
 16. No personal data; right-to-erasure templates or webhook set.
@@ -56,7 +56,7 @@ Release
 
 - [ ] Change tested in the Test place on a phone and a PC.
 - [ ] Saving still works (leave, rejoin); any saved-data change is backward-compatible.
-- [ ] New text, money, data or assets passed `xqcl-kit:roblox-rules`.
+- [ ] New text, money, data or assets passed `roblox-kit:roblox-rules`.
 - [ ] Content rating retaken if content changed (this pauses ads eligibility for a while).
 - [ ] Thumbnails and description updated if it is a major update; update notes written.
 - [ ] Version note added in Version History; rollback plan known.
@@ -64,6 +64,6 @@ Release
 
 ## Result
 
-Report to `xqcl-kit:publish-game`: all clear, or the failed items with fixes. Fix P0 items before any
+Report to `roblox-kit:publish-game`: all clear, or the failed items with fixes. Fix P0 items before any
 public publish; P1 and lower items can ship if the owner agrees, logged in
 `docs/notes/decisions.md`.

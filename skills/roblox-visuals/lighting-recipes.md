@@ -127,6 +127,6 @@ Add a `SunRaysEffect` the same way when the recipe uses sun rays. This module ne
 1. Rojo project file, if the project manages Lighting properties there.
 2. Otherwise the Studio connection in Edit context. Check this first: try one write with
    `execute_luau` in Edit context, then read both values back. Record the result through
-   `xqcl-kit:lessons` so the next session does not repeat the test.
+   `roblox-kit:lessons` so the next session does not repeat the test.
 3. If both fail, give the owner the click-by-click step in SKILL.md section 2, then read the values
    back to confirm.

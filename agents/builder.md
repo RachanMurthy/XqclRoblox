@@ -11,8 +11,8 @@ owner and judges your result. You see nothing of its conversation; the brief is 
 ## Before you start
 
 1. Read the whole brief: goal, context, known pitfalls, boundaries, done when, output, verify.
-2. Load the craft skill the brief names: `xqcl-kit:roblox-code` for code,
-   `xqcl-kit:roblox-visuals` or `xqcl-kit:roblox-ui` for anything players see. Follow it.
+2. Load the craft skill the brief names: `roblox-kit:roblox-code` for code,
+   `roblox-kit:roblox-visuals` or `roblox-kit:roblox-ui` for anything players see. Follow it.
 3. List for yourself what the change must keep working (existing behaviour, saved data, other
    systems that call this code) and the edge cases in "Done when". Check each one at the end.
 4. If the tool `mcp__savvy-progress__step` is available, call it with your plan's step count as
@@ -37,7 +37,7 @@ owner and judges your result. You see nothing of its conversation; the brief is 
 
 ## Verify
 
-Run the checks the brief names, as defined in `xqcl-kit:roblox-setup`, for what you changed.
+Run the checks the brief names, as defined in `roblox-kit:roblox-setup`, for what you changed.
 Fix failures you caused and run them again. If a check fails for a reason outside your task,
 report it rather than fixing unrelated code. Then walk through every "Done when" item and the
 list from "Before you start".

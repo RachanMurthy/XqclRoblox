@@ -25,8 +25,8 @@ Call the templates folder TEMPLATES. Use the first of these that exists and cont
 
 | Route | TEMPLATES |
 |---|---|
-| Zip route (`.claude/skills/xqcl-kit/` exists) | `.claude/skills/xqcl-kit/templates` |
-| Plugin route, fresh marketplace copy (best for updates, refreshed by `claude plugin marketplace update xqcl`) | Windows: `$env:USERPROFILE/.claude/plugins/marketplaces/xqcl/templates`; Mac: `~/.claude/plugins/marketplaces/xqcl/templates` |
+| Zip route (`.claude/skills/roblox-kit/` exists) | `.claude/skills/roblox-kit/templates` |
+| Plugin route, fresh marketplace copy (best for updates, refreshed by `claude plugin marketplace update roblox-kit`) | Windows: `$env:USERPROFILE/.claude/plugins/marketplaces/roblox-kit/templates`; Mac: `~/.claude/plugins/marketplaces/roblox-kit/templates` |
 | Plugin route, the running copy of the kit | the `templates` folder two levels above the running skill's folder (each kit skill names its own folder) |
 | Last resort | download the zip as in INSTALL.md "Install: zip route" steps 1-2 and use `XqclRoblox-main/templates` inside it; delete the download afterwards |
 
@@ -38,8 +38,8 @@ The marketplace path is documented by Claude Code but reading it from a skill is
 
 | From TEMPLATES | To the project | Owner of the result |
 |---|---|---|
-| `rules/*.md` (each file) | `.claude/rules/xqcl-kit/<same name>` | kit |
-| `CLAUDE.block.md` | one block in `CLAUDE.md` (project root) between `<!-- xqcl-kit:start -->` and `<!-- xqcl-kit:end -->` | kit |
+| `rules/*.md` (each file) | `.claude/rules/roblox-kit/<same name>` | kit |
+| `CLAUDE.block.md` | one block in `CLAUDE.md` (project root) between `<!-- roblox-kit:start -->` and `<!-- roblox-kit:end -->` | kit |
 | every file under `notes/` (`notes/docs/notes/*.md`, `notes/docs/game/*.md`, `notes/.claude/rules/game-rules.md`) | the same path below the project folder (`docs/notes/...`, `docs/game/...`, `.claude/rules/game-rules.md`), only when that file does not exist yet | owner |
 
 `.claude/rules/game-rules.md` holds the project's own learned rules. It sits beside the kit's rules
@@ -48,7 +48,7 @@ Other kit skills later create more owner notes: `docs/notes/plans/` (working pla
 accepted), `docs/game/features/` (feature briefs), `docs/game/visual-review.md` and
 `docs/assets/LICENSES.md`. They are owner data too.
 
-Kit bookkeeping lives in `.claude/xqcl-kit/`:
+Kit bookkeeping lives in `.claude/roblox-kit/`:
 - `manifest.json`: the record of every write (section 4).
 - `originals/`: an exact copy of each kit-owned file as the kit last wrote it
   (`originals/rules/<name>.md`, `originals/CLAUDE.block.md`). It lets an update merge the kit's new
@@ -66,7 +66,7 @@ endings does not look like an edit. Store hashes in lowercase.
 
 Hash a file, Windows PowerShell:
 ```powershell
-$p = ".claude/rules/xqcl-kit/luau.md"
+$p = ".claude/rules/roblox-kit/luau.md"
 $text = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $p).Path) -replace "`r", ""
 $bytes = [Text.Encoding]::UTF8.GetBytes($text)
 (Get-FileHash -Algorithm SHA256 -InputStream ([IO.MemoryStream]::new($bytes))).Hash.ToLower()
@@ -74,7 +74,7 @@ $bytes = [Text.Encoding]::UTF8.GetBytes($text)
 
 Hash a file, Mac or Git Bash:
 ```bash
-tr -d '\r' < ".claude/rules/xqcl-kit/luau.md" | shasum -a 256 | cut -d ' ' -f 1
+tr -d '\r' < ".claude/rules/roblox-kit/luau.md" | shasum -a 256 | cut -d ' ' -f 1
 ```
 (If Git Bash has no `shasum`, use `sha256sum` in its place; the output is the same.)
 
@@ -82,52 +82,52 @@ Check whether the CLAUDE.md block still equals what the kit wrote, Windows Power
 `same` or `different`):
 ```powershell
 $all = [IO.File]::ReadAllText((Resolve-Path -LiteralPath "CLAUDE.md").Path) -replace "`r", ""
-$ref = [IO.File]::ReadAllText((Resolve-Path -LiteralPath ".claude/xqcl-kit/originals/CLAUDE.block.md").Path) -replace "`r", ""
-$m = [regex]::Match($all, "(?s)<!-- xqcl-kit:start -->\n(.*?)<!-- xqcl-kit:end -->")
+$ref = [IO.File]::ReadAllText((Resolve-Path -LiteralPath ".claude/roblox-kit/originals/CLAUDE.block.md").Path) -replace "`r", ""
+$m = [regex]::Match($all, "(?s)<!-- roblox-kit:start -->\n(.*?)<!-- roblox-kit:end -->")
 if ($m.Success -and $m.Groups[1].Value -eq $ref) { "same" } else { "different" }
 ```
 
 The same check, Mac or Git Bash:
 ```bash
-diff <(tr -d '\r' < CLAUDE.md | sed -n '/<!-- xqcl-kit:start -->/,/<!-- xqcl-kit:end -->/p' | sed '1d;$d') <(tr -d '\r' < .claude/xqcl-kit/originals/CLAUDE.block.md) > /dev/null && echo same || echo different
+diff <(tr -d '\r' < CLAUDE.md | sed -n '/<!-- roblox-kit:start -->/,/<!-- roblox-kit:end -->/p' | sed '1d;$d') <(tr -d '\r' < .claude/roblox-kit/originals/CLAUDE.block.md) > /dev/null && echo same || echo different
 ```
 
 Copy a file byte for byte (use this for rules and notes, not your file-writing tool, so the hash
 matches the template), Windows PowerShell:
 ```powershell
-New-Item -ItemType Directory -Force ".claude/rules/xqcl-kit" | Out-Null
-Copy-Item -LiteralPath "<TEMPLATES>/rules/luau.md" -Destination ".claude/rules/xqcl-kit/luau.md" -Force
+New-Item -ItemType Directory -Force ".claude/rules/roblox-kit" | Out-Null
+Copy-Item -LiteralPath "<TEMPLATES>/rules/luau.md" -Destination ".claude/rules/roblox-kit/luau.md" -Force
 ```
 Mac or Git Bash:
 ```bash
-mkdir -p .claude/rules/xqcl-kit
-cp "<TEMPLATES>/rules/luau.md" ".claude/rules/xqcl-kit/luau.md"
+mkdir -p .claude/rules/roblox-kit
+cp "<TEMPLATES>/rules/luau.md" ".claude/rules/roblox-kit/luau.md"
 ```
 
 Back up a file before the kit first changes it (skip if the backup already exists), Windows
 PowerShell:
 ```powershell
-New-Item -ItemType Directory -Force ".claude/xqcl-kit/backup" | Out-Null
-if (-not (Test-Path -LiteralPath ".claude/xqcl-kit/backup/CLAUDE.md")) { Copy-Item -LiteralPath "CLAUDE.md" -Destination ".claude/xqcl-kit/backup/CLAUDE.md" }
+New-Item -ItemType Directory -Force ".claude/roblox-kit/backup" | Out-Null
+if (-not (Test-Path -LiteralPath ".claude/roblox-kit/backup/CLAUDE.md")) { Copy-Item -LiteralPath "CLAUDE.md" -Destination ".claude/roblox-kit/backup/CLAUDE.md" }
 ```
 Mac or Git Bash:
 ```bash
-mkdir -p .claude/xqcl-kit/backup
-[ -e .claude/xqcl-kit/backup/CLAUDE.md ] || cp CLAUDE.md .claude/xqcl-kit/backup/CLAUDE.md
+mkdir -p .claude/roblox-kit/backup
+[ -e .claude/roblox-kit/backup/CLAUDE.md ] || cp CLAUDE.md .claude/roblox-kit/backup/CLAUDE.md
 ```
-For `.claude/settings.json` the backup path is `.claude/xqcl-kit/backup/.claude/settings.json`
+For `.claude/settings.json` the backup path is `.claude/roblox-kit/backup/.claude/settings.json`
 (create the folder first).
 
 ## 4. The manifest
 
-`.claude/xqcl-kit/manifest.json`, written at install and rewritten at every update. Write it with
+`.claude/roblox-kit/manifest.json`, written at install and rewritten at every update. Write it with
 your file-writing tool as strict JSON (no comments, no trailing commas). On Windows, confirm it
-parses with `Get-Content -Raw -LiteralPath ".claude/xqcl-kit/manifest.json" | ConvertFrom-Json | Out-Null`
+parses with `Get-Content -Raw -LiteralPath ".claude/roblox-kit/manifest.json" | ConvertFrom-Json | Out-Null`
 (no output means it is valid). On Mac, read it back and check the brackets and commas.
 
 ```json
 {
-  "kit": "xqcl-kit",
+  "kit": "roblox-kit",
   "route": "plugin",
   "kitCommit": "a1b2c3d4e5f6",
   "installedAt": "2026-12-10T18:00:00Z",
@@ -139,20 +139,20 @@ parses with `Get-Content -Raw -LiteralPath ".claude/xqcl-kit/manifest.json" | Co
     "savvy-progress": "installed-by-kit"
   },
   "files": [
-    { "path": ".claude/rules/xqcl-kit/luau.md", "action": "created",
+    { "path": ".claude/rules/roblox-kit/luau.md", "action": "created",
       "sha256": "<hash of the kit's version>",
-      "original": ".claude/xqcl-kit/originals/rules/luau.md" },
+      "original": ".claude/roblox-kit/originals/rules/luau.md" },
     { "path": "CLAUDE.md", "action": "block-inserted",
-      "markers": ["<!-- xqcl-kit:start -->", "<!-- xqcl-kit:end -->"],
-      "blockSha256": "<hash of .claude/xqcl-kit/originals/CLAUDE.block.md>",
+      "markers": ["<!-- roblox-kit:start -->", "<!-- roblox-kit:end -->"],
+      "blockSha256": "<hash of .claude/roblox-kit/originals/CLAUDE.block.md>",
       "fileExisted": true,
-      "backup": ".claude/xqcl-kit/backup/CLAUDE.md",
-      "original": ".claude/xqcl-kit/originals/CLAUDE.block.md" },
+      "backup": ".claude/roblox-kit/backup/CLAUDE.md",
+      "original": ".claude/roblox-kit/originals/CLAUDE.block.md" },
     { "path": ".claude/settings.json", "action": "keys-merged",
-      "keys": ["extraKnownMarketplaces.xqcl", "enabledPlugins.xqcl-kit@xqcl"],
+      "keys": ["extraKnownMarketplaces.roblox-kit", "enabledPlugins.roblox-kit@roblox-kit"],
       "fileExisted": false,
       "backup": null },
-    { "path": ".claude/skills/xqcl-kit/", "action": "folder-created" }
+    { "path": ".claude/skills/roblox-kit/", "action": "folder-created" }
   ],
   "userData": ["docs/notes/preferences.md", "docs/notes/current-focus.md"]
 }
@@ -160,7 +160,7 @@ parses with `Get-Content -Raw -LiteralPath ".claude/xqcl-kit/manifest.json" | Co
 
 Field rules:
 - `route`: `plugin` or `zip`. `kitCommit`: the kit's commit, 12 characters. `gitCheckpoint`: the
-  short commit id of the "Before XqclRoblox kit" snapshot, or `null` when none was made.
+  short commit id of the "Before Roblox Kit" snapshot, or `null` when none was made.
 - `companions.marketplace`: `added-by-kit`, `already-there` or `not-added`. Each companion plugin:
   `installed-by-kit`, `already-there`, `declined`, `failed` or `skipped`. Removal uninstalls only
   what says `added-by-kit` or `installed-by-kit`.
@@ -183,19 +183,19 @@ facts from the install recorded: route, kit commit, git checkpoint, companion re
 `.claude/settings.json` existed and which kit keys were new in it.
 
 1. Rules. For each file in `TEMPLATES/rules/`: if a file with that name is already in
-   `.claude/rules/xqcl-kit/`, back it up first. Copy the template to `.claude/rules/xqcl-kit/` and to
-   `.claude/xqcl-kit/originals/rules/` (byte-for-byte copy). Hash the project copy and record a
+   `.claude/rules/roblox-kit/`, back it up first. Copy the template to `.claude/rules/roblox-kit/` and to
+   `.claude/roblox-kit/originals/rules/` (byte-for-byte copy). Hash the project copy and record a
    `created` entry.
 2. CLAUDE.md block.
-   - Copy `TEMPLATES/CLAUDE.block.md` to `.claude/xqcl-kit/originals/CLAUDE.block.md`.
+   - Copy `TEMPLATES/CLAUDE.block.md` to `.claude/roblox-kit/originals/CLAUDE.block.md`.
    - If `CLAUDE.md` does not exist in the project root but `AGENTS.md` does, add the line
      `@AGENTS.md` and an empty line at the top of the originals copy. Without it, creating
      CLAUDE.md would stop Claude Code from reading the project's existing AGENTS.md.
    - If `CLAUDE.md` exists, back it up (`fileExisted: true`). If it already contains a kit marker,
      go to section 6 instead, because this is not a first install.
    - With your file-editing tool, add at the end of `CLAUDE.md` (create the file if missing): one
-     empty line if the file is not empty, the line `<!-- xqcl-kit:start -->`, the exact text of the
-     originals copy, then the line `<!-- xqcl-kit:end -->`. Always use the root `CLAUDE.md`, even if
+     empty line if the file is not empty, the line `<!-- roblox-kit:start -->`, the exact text of the
+     originals copy, then the line `<!-- roblox-kit:end -->`. Always use the root `CLAUDE.md`, even if
      the project also has `.claude/CLAUDE.md`, so the block's `@docs/...` imports resolve from the
      project root.
    - Run the block check (section 3). It must print `same`; if not, fix the block until it does.
@@ -207,7 +207,7 @@ facts from the install recorded: route, kit commit, git checkpoint, companion re
    `docs/assets/LICENSES.md`) to `userData` if it does not exist yet; do not create them.
 4. Settings and folder entries. Plugin route: record the `keys-merged` entry from the install
    facts (skip it if no key was new). Zip route: record the `folder-created` entry for
-   `.claude/skills/xqcl-kit/`.
+   `.claude/skills/roblox-kit/`.
 5. Write the manifest (section 4) and confirm it parses.
 
 ## 6. Update

@@ -5,7 +5,7 @@ This file is for agents that change the kit itself.
 
 ## What this repository is
 
-XqclRoblox is a Claude Code plugin (`xqcl-kit`, marketplace `xqcl`) of markdown skills, agents and
+Roblox Kit is a Claude Code plugin (`roblox-kit`, marketplace `roblox-kit`) of markdown skills, agents and
 templates that turns Claude Code into a Roblox game studio for a non-technical owner.
 
 ## Where things live

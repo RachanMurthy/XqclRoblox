@@ -138,4 +138,4 @@ end
    AssetRequire, CapabilityControl or LoadString.
 5. Also look for hidden extras and remove them: unexpected `Fire` or `Smoke`, scripts inside
    `Workspace.Camera`, objects named like system services, and huge invisible parts.
-6. Note the asset ID and what you removed in `docs/game/changelog.md` through `xqcl-kit:remember`.
+6. Note the asset ID and what you removed in `docs/game/changelog.md` through `roblox-kit:remember`.

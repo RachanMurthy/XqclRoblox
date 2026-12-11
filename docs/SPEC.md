@@ -1,4 +1,4 @@
-# XqclRoblox kit: specification
+# Roblox Kit: specification
 
 Design of the kit. Research with sources is in `docs/research/01..08`. Where this file and a
 research file disagree, this file wins.
@@ -42,12 +42,12 @@ note, shipping game code or assets.
 ```
 README.md  INSTALL.md  AGENTS.md  LICENSE  CONTRIBUTING.md  CODE_OF_CONDUCT.md  SECURITY.md
 SUPPORT.md  CHANGELOG.md  filemap.md  .gitattributes  .editorconfig
-.claude-plugin/marketplace.json   marketplace name: xqcl
-.claude-plugin/plugin.json        plugin name: xqcl-kit (no version field)
+.claude-plugin/marketplace.json   marketplace name: roblox-kit
+.claude-plugin/plugin.json        plugin name: roblox-kit (no version field)
 skills/<name>/SKILL.md            plus optional reference files beside it, one level deep
 agents/<name>.md
 templates/CLAUDE.block.md         text placed between markers in the project's CLAUDE.md
-templates/rules/*.md              copied to .claude/rules/xqcl-kit/
+templates/rules/*.md              copied to .claude/rules/roblox-kit/
 templates/notes/...               starting files for the owner's notes (section 5)
 assets/                           README artwork (original SVG)
 scripts/                          validators used by CI (never a top-level bin/)
@@ -57,7 +57,7 @@ docs/SPEC.md  docs/PLAN.md  docs/research/
 
 ## 4. Skills and agents (names are fixed; other files refer to them)
 
-Skills run as `/xqcl-kit:<name>`; agents are `xqcl-kit:<name>`.
+Skills run as `/roblox-kit:<name>`; agents are `roblox-kit:<name>`.
 
 Kit management
 - `setup-kit`: first run after install. Template sync (CLAUDE.md block, rules, notes) with the
@@ -99,10 +99,10 @@ allows).
 
 ## 5. What lands in the owner's project
 
-Kit-owned (removed on uninstall): `.claude/xqcl-kit/manifest.json`, `.claude/xqcl-kit/backup/`,
-`.claude/rules/xqcl-kit/*.md`, one block in `CLAUDE.md` between `<!-- xqcl-kit:start -->` and
-`<!-- xqcl-kit:end -->`, the kit's keys in `.claude/settings.json`, and (zip route only)
-`.claude/skills/xqcl-kit/`.
+Kit-owned (removed on uninstall): `.claude/roblox-kit/manifest.json`, `.claude/roblox-kit/backup/`,
+`.claude/rules/roblox-kit/*.md`, one block in `CLAUDE.md` between `<!-- roblox-kit:start -->` and
+`<!-- roblox-kit:end -->`, the kit's keys in `.claude/settings.json`, and (zip route only)
+`.claude/skills/roblox-kit/`.
 
 Owner's notes (kept on uninstall unless he asks): `docs/notes/preferences.md`,
 `docs/notes/current-focus.md`, `docs/notes/decisions.md`, `docs/notes/parking-lot.md`,
